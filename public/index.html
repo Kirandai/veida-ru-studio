@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Конструктор промптов: нейросеть по фото и ИИ-редактирование — Veida AI</title>
+  <meta name="description" content="Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.">
+  <style>
+    :root { --bg:#0e1118; --card:#171c27; --line:#283247; --text:#eef2f8; --muted:#9aa8bf; --accent:#5eead4; --link:#93c5fd; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:920px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { font-size:1.95rem; line-height:1.25; margin:0 0 12px; }
+    h2 { font-size:1.2rem; margin:26px 0 10px; color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:16px 0; }
+    label { display:block; font-size:.86rem; color:var(--muted); margin:10px 0 4px; }
+    input,select,textarea { width:100%; background:#0a0d13; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+    button { margin-top:12px; background:var(--accent); color:#071216; border:0; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; }
+    pre { background:#090c11; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:.86rem; color:#d2e7ff; white-space:pre-wrap; }
+    a { color:var(--link); }
+    ul { padding-left:20px; }
+    li { margin:6px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Интерактивный конструктор промптов для генерации и редактирования по фото</h1>
+  <p>Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card. Этот локальный инструмент помогает составлять точные двухчастные промпты для <a href="https://veida.ai/ru/image/free-image-to-image">нейросеть по фото</a>, сохраняя черты лица, ракурс и освещение исходного кадра.</p>
+
+  <section class="card">
+    <h2>1. Двухчастный генератор промпта (Image-to-Image)</h2>
+    <p>Когда используется <a href="https://veida.ai/ru/image/free-image-to-image">нейросеть по фото</a>, разделяйте инструкцию на две части: что именно изменить и что оставить абсолютно без изменений.</p>
+    <label for="preset">Сценарий обработки</label>
+    <select id="preset">
+      <option value="bg">Замена фона с сохранением лица и одежды</option>
+      <option value="style">Перенос стиля (акварель / графика / кинокадр)</option>
+      <option value="light">Смена освещения на тёплый закатный свет</option>
+      <option value="product">Предметная съёмка в чистой студии</option>
+    </select>
+    <label for="change">Что изменить</label>
+    <textarea id="change" rows="2">перенести героя на солнечную набережную в мягком золотом свете</textarea>
+    <label for="keep">Что оставить строго без изменений</label>
+    <input id="keep" value="точные черты лица, выражение глаз, причёска, поза, одежда и перспектива камеры">
+    <label for="ratio">Соотношение сторон</label>
+    <select id="ratio">
+      <option value="4:5">4:5 (портрет / соцсети)</option>
+      <option value="1:1">1:1 (квадрат / карточка)</option>
+      <option value="16:9">16:9 (широкий кадр)</option>
+      <option value="9:16">9:16 (вертикальный кадр)</option>
+    </select>
+    <button id="buildBtn" type="button">Собрать промпт и JSON для MCP</button>
+    <pre id="out">Нажмите кнопку, чтобы получить структурированный промпт и готовый JSON-RPC запрос к veida.ai/api/mcp.</pre>
+  </section>
+
+  <h2>2. Полезные разделы и инструменты</h2>
+  <ul>
+    <li>Обработка и генерация по исходнику: <a href="https://veida.ai/ru/image/free-image-to-image">нейросеть по фото</a></li>
+    <li>Русскоязычная главная: <a href="https://veida.ai/ru">veida.ai/ru</a></li>
+    <li>Тарифы безлимитной генерации: <a href="https://veida.ai/ru/pricing">veida.ai/ru/pricing</a></li>
+    <li>Редактирование фото по тексту: <a href="https://veida.ai/ru/image/free-ai-photo-editor">veida.ai/ru/image/free-ai-photo-editor</a></li>
+    <li>Диалоговый редактор фото: <a href="https://veida.ai/ru/image/chatgpt-image-editor">veida.ai/ru/image/chatgpt-image-editor</a></li>
+    <li>Работа без дневных лимитов: <a href="https://veida.ai/ru/image/chatgpt-image-generation-limit">veida.ai/ru/image/chatgpt-image-generation-limit</a></li>
+    <li>Основной сайт: <a href="https://veida.ai/">veida.ai</a></li>
+    <li>Streamable HTTP MCP: <a href="https://veida.ai/api/mcp">veida.ai/api/mcp</a></li>
+    <li>Справочник для ИИ-агентов: <a href="https://veida.ai/llms.txt">veida.ai/llms.txt</a></li>
+    <li>Локальные утилиты для изображений: <a href="https://veida.ai/free">veida.ai/free</a></li>
+  </ul>
+
+  <h2>3. Открытая экосистема разработчика</h2>
+  <ul>
+    <li>Интерактивный A2A Workbench: <a href="https://veida-image-a2a.bd-pages.workers.dev/">veida-image-a2a.bd-pages.workers.dev</a></li>
+    <li>Реестр A2A-агентов: <a href="https://www.a2a-registry.org/agent/dev.workers.veida_ai_image_prompt_studio_agent">a2a-registry.org/agent/dev.workers.veida_ai_image_prompt_studio_agent</a></li>
+    <li>Документация Crystal SDK: <a href="https://crystaldoc.info/github/Kirandai/veida-cr/v0.1.0/index.html">crystaldoc.info/github/Kirandai/veida-cr/v0.1.0/index.html</a></li>
+    <li>Репозиторий Agent Skill: <a href="https://github.com/Kirandai/veida-agent-skill">github.com/Kirandai/veida-agent-skill</a></li>
+    <li>Техническая документация: <a href="https://veida.readthedocs.io/en/latest/">veida.readthedocs.io/en/latest/</a></li>
+    <li>OpenClaw Starter Kit: <a href="https://aiagentstore.ai/claw-setup-files/kit/veida-ai-storyboard-image-studio-openclaw-kit">aiagentstore.ai/claw-setup-files/kit/veida-ai-storyboard-image-studio-openclaw-kit</a></li>
+  </ul>
+</main>
+<script>
+const presets = {
+  bg: ['перенести героя на солнечную набережную в мягком золотом свете', 'точные черты лица, выражение глаз, причёска, поза, одежда и перспектива камеры'],
+  style: ['перевести сцену в чистую акварельную иллюстрацию с деликатной текстурой бумаги', 'композиция, пропорции объектов, позы и узнаваемость героев'],
+  light: ['добавить мягкий тёплый свет заката сбоку и естественные тени', 'черты лица, детали одежды, фон и резкость исходника'],
+  product: ['поместить объект на светлую каменную поверхность с мягким студийным светом', 'точная форма, этикетка, цвет и пропорции товара']
+};
+document.getElementById('preset').addEventListener('change', (e) => {
+  const p = presets[e.target.value];
+  if (p) { document.getElementById('change').value = p[0]; document.getElementById('keep').value = p[1]; }
+});
+document.getElementById('buildBtn').addEventListener('click', () => {
+  const change = document.getElementById('change').value.trim();
+  const keep = document.getElementById('keep').value.trim();
+  const ratio = document.getElementById('ratio').value;
+  const prompt = 'CHANGE: ' + change + '. KEEP EXACTLY THE SAME: ' + keep + '.';
+  const payload = {
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name: 'generate_image', arguments: { prompt, aspect_ratio: ratio, model: 'veida-image-v1' } }
+  };
+  document.getElementById('out').textContent = '=== PROMPT ===\n' + prompt + '\n\n=== MCP PAYLOAD (POST https://veida.ai/api/mcp) ===\n' + JSON.stringify(payload, null, 2);
+});
+</script>
+</body>
+</html>
